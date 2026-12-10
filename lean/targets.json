@@ -24,6 +24,30 @@
           "value": "猜想考察四边形个数增大时，复支配根的极限集合具有什么几何形状。定义 1 将持续出现的根计入该集合。"
         }
       },
+      "review": {
+        "boundary_cases": "The family includes one square, omits index zero, keeps the persistent root at zero, enforces punctured disks and permits both branches of a nondegenerate hyperbola.",
+        "correspondence": {
+          "conclusion": "A single choice of center, rotation and semiaxes must give an equivalence of membership for every complex point. The target represents the affirmative original conjecture and permits a disproof by proving its negation.",
+          "correspondence": "The source text, decoded bilingual content and frozen Lean match graph incidence, counting, both distinct root-limit clauses, and equality with a full hyperbola. The repair only expands the dominating-set predicate.",
+          "definitions": "The hub plus n disjoint three-vertex paths with hub edges at their endpoints models the square flowers. Finset powerset and the explicit ordinary domination predicate reproduce the polynomial of §1. The metric disjunction reproduces Definition 1.",
+          "hypotheses": "Every indexed family member has n≥1. The limit set uses arbitrary complex points, positive real disk radii and distinct witnesses. The hyperbola parameters have unit rotation and strictly positive real semiaxes.",
+          "reviewer": "site-review-cBeuRf7BogWLrHaLZLTk6L4ripoaAmAhzdAy3A_eX7I",
+          "scope": "The original question is Conjecture 2 for square flowers. The archived written refutation addresses this exact Definition 1 locus. Conjecture 1 and Questions 1–2 are separate conditions or problems, and the common-edge book result has a different graph.",
+          "source_statement": "Original arXiv:1501.05856v1 §2 Conjecture 2, p. 7, states “The limit of domination roots of F4,n is hyperbola.” Definition 1, p. 11, explicitly includes persistent roots and accumulation points."
+        },
+        "dependencies": "The target imports Mathlib only. The definitions and the conjecture do not assume the recurrence, a zero-limit theorem or an upstream solution. Elaboration of the target is reserved for the server and repository CI.",
+        "domains": "Natural positive petal counts, finite labelled simple graphs, complex roots and transformations, and real positive radii and semiaxes agree with the original mathematical objects.",
+        "evidence": {
+          "audit_sha256": "dc07facb98b880e616e556fd8378d5cf15cd5d627be4c4f6b18611037574538b",
+          "owner_pull_request": 2,
+          "proposal_sha256": "7c7c56ff08abc23dae2306921515b2c028314d9f7f781b37c1a46d275d982ece"
+        },
+        "nonvacuity": "Every positive index gives a finite graph with the hub and a full dominating subset. Each index tail is nonempty, positive radii exist, and admissible hyperbola parameters exist.",
+        "preparer": "site-publication-1ce42b4858d16fbb6f5c218e0d823f47d4581843",
+        "reviewer": "site-review-cBeuRf7BogWLrHaLZLTk6L4ripoaAmAhzdAy3A_eX7I",
+        "source_sha256": "3bedcd12ecfc54b812794d3766d54db6242c252f62d1da09828213297e5a6783",
+        "target_digest": "7d4d2362caf997ff1f4b2066e0f6df086306d5762527ae9d3dbdc4fd488bec94"
+      },
       "source": {
         "authors": [
           "Somayeh Jahari",
@@ -35,7 +59,7 @@
         "revision": "1ce42b4858d16fbb6f5c218e0d823f47d4581843",
         "sha256": "3bedcd12ecfc54b812794d3766d54db6242c252f62d1da09828213297e5a6783"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d4d2362caf997ff1f4b2066e0f6df086306d5762527ae9d3dbdc4fd488bec94"
     }
   }
