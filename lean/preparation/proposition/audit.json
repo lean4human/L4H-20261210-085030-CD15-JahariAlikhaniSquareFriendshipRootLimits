@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first legal index gives one four-cycle. The constructor at n = 0 is outside the root-family index range.",
+      "clause": "square-friendship-family",
+      "conclusion": "The adjacency rules construct precisely the four-cycles glued at one common vertex in the frozen statement.",
+      "definitions": "The Option type gives one hub and three private positions per petal. The edges follow hub–0–1–2–hub.",
+      "dependencies": "Mathlib SimpleGraph uses the indicated adjacency, with symmetry and irreflexivity supplied by the following proof fields.",
+      "hypotheses": "Private endpoints must have the same petal index. The root-limit clauses restrict n to positive values.",
+      "nonvacuity": "At n = 1 the three private positions and the hub exist, and the adjacency rules give the four cycle edges.",
+      "quantifiers": "Every positive petal count n is represented by one copy of the three private vertices for each index in Fin n.",
+      "scope_and_credit": "Jahari and Alikhani define the family in §2, pp. 2–3 and Figure 2. Their §3 assigns the common-edge construction to books.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entire vertex set dominates. The empty set fails because the graph contains the hub.",
+      "clause": "ordinary-dominating-sets",
+      "conclusion": "The filter retains exactly the dominating subsets used in the paper and frozen polynomial.",
+      "definitions": "The filter applies the ordinary Mathlib domination predicate to the subset coerced to a set.",
+      "dependencies": "The clause uses the adjacency above and Mathlib SimpleGraph.IsDominating.",
+      "hypotheses": "The candidates range over the full vertex powerset. A vertex in the chosen set is already covered.",
+      "nonvacuity": "The entire vertex set supplies one contributing subset at each legal index.",
+      "quantifiers": "Each vertex outside the chosen subset has an adjacent witness in that subset.",
+      "scope_and_credit": "The ordinary domination convention is given by Jahari and Alikhani in §1, p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same sum applies to a single petal. The hub ensures the empty subset contributes no constant term.",
+      "clause": "domination-polynomial",
+      "conclusion": "Collecting terms by S.card gives the paper’s coefficient d(F_{4,n}, i) at each power i.",
+      "definitions": "The exponent is S.card and each retained Finset occurs once in the finite sum.",
+      "dependencies": "The evaluation uses finite powersets, the domination filter, complex natural powers and finite addition.",
+      "hypotheses": "The graph at index n determines the finite vertex set and ordinary domination filter.",
+      "nonvacuity": "The full set gives the unique top-degree term, so the evaluated polynomial is nonzero as a polynomial.",
+      "quantifiers": "For each positive n and complex evaluation point z, the sum ranges over all dominating subsets S.",
+      "scope_and_credit": "The counting convention is in §1, p. 2. Theorem 4, p. 4 gives a recurrence for the same polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The thresholds N = 0 and N = 1 give the same admissible tail because n must be positive.",
+      "clause": "eventually-persistent-roots",
+      "conclusion": "The branch puts each eventually persistent root in L, including any isolated persistent root.",
+      "definitions": "At index n the root test is equality of the complex domination polynomial evaluation at z to zero.",
+      "dependencies": "The disjunct uses the polynomial evaluator and the natural order to implement the tail condition.",
+      "hypotheses": "The tail includes N itself when it belongs to the positive index domain.",
+      "nonvacuity": "At z = 0 all positive indices satisfy the root condition, since each dominating subset has positive size.",
+      "quantifiers": "For each z this branch chooses one threshold N and requires zero at every positive index n with N ≤ n.",
+      "scope_and_credit": "This is the first alternative in Jahari and Alikhani’s Definition 1, §3.1, p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index witness may vary with the disk or be reused when it works. Accumulation imposes no additional index growth.",
+      "clause": "accumulation-of-union",
+      "conclusion": "The universal disk condition yields precisely the accumulation points of the union, joined to persistence by disjunction.",
+      "definitions": "The existential index gives root-union membership, and the distance and inequality tests give a punctured open disk.",
+      "dependencies": "Mathlib complex distance models open disks, and the polynomial evaluator supplies root-union membership.",
+      "hypotheses": "The radius is strictly positive, the index is at least one, and w differs from z.",
+      "nonvacuity": "Removing the center prevents a stable root by itself from witnessing the accumulation branch.",
+      "quantifiers": "Every positive real radius has a complex witness w, with a positive graph index that may depend on w.",
+      "scope_and_credit": "The paper’s second alternative is in Definition 1, §3.1, p. 11, and both translations preserve it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A point exactly at radius ε fails the strict inequality, and the center fails the inequality w ≠ z.",
+      "clause": "punctured-open-disks",
+      "conclusion": "The Lean quantifiers express the point-set accumulation convention in the manuscript.",
+      "definitions": "In the complex metric dist w z < ε gives the open disk and w ≠ z excludes its center.",
+      "dependencies": "The usual complex distance and positive real radii implement the standard metric definition.",
+      "hypotheses": "The punctured-disk test uses the union of roots from the positive graph indices.",
+      "nonvacuity": "An isolated point fails this branch and can still satisfy the independent persistence branch.",
+      "quantifiers": "Fix the center z, quantify universally over positive radii ε, and require a witness w for each radius.",
+      "scope_and_credit": "The manuscript expands the limit-point wording of Jahari and Alikhani’s Definition 1 into open disks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positivity excludes zero denominators. Both signs of the transformed real coordinate are allowed by the square.",
+      "clause": "full-hyperbola-equivalence",
+      "conclusion": "The equivalence at every z states equality with the entire two-branch hyperbola.",
+      "definitions": "Unit complex multiplication after translation rotates the point. Its real and imaginary coordinates are scaled and squared.",
+      "dependencies": "The formula uses complex norm and projections, real division and square, and the root-limit predicate.",
+      "hypotheses": "The rotation has norm one and the real semi-axes are strictly positive, giving an invertible transformation and a nondegenerate conic.",
+      "nonvacuity": "For any admissible parameters the transformed points (a, 0) and (−a, 0) give the two vertices of the conic.",
+      "quantifiers": "The center, rotation and positive scales are chosen once for every complex point z.",
+      "scope_and_credit": "Conjecture 2, §2, p. 7 says hyperbola without fixing parameters. The manuscript specifies the ordinary Euclidean locus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The point z = 0 is subject to both limit alternatives and to the same pointwise conic equivalence.",
+      "clause": "positive-conjecture",
+      "conclusion": "Lean fixes the affirmative conjecture. A disproof establishes the negation of that same proposition.",
+      "definitions": "L denotes the disjunction in Definition 1, and the hyperbola is the full geometric locus from the assumptions.",
+      "dependencies": "The target depends on the graph, polynomial, limit and conic definitions. The recurrence is mathematical background.",
+      "hypotheses": "The family includes all positive indices and the root sets include every complex root, including zero when it occurs.",
+      "nonvacuity": "The family has a definite graph for each positive n, so the claim compares concrete sets of complex points.",
+      "quantifiers": "The same conic parameters must give the equivalence for every point of the complex plane.",
+      "scope_and_credit": "Somayeh Jahari and Saeid Alikhani posed Conjecture 2 in the 23 January 2015 arXiv v1. The subsequent written refutation has separate credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "54db4e2097e651e49617f352d05b3b0de66e66e6ec39570fe250758bb57ca6e5",
+  "repository": "lean4human/L4H-20261210-085030-CD15-JahariAlikhaniSquareFriendshipRootLimits",
+  "reviewer_operation": "site-review-P72mOOna2cSqIUjGk7YWcJgMYAqrQBAMf6hdHQhiq2o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 2 on p. 7, the square-flower construction in §2, ordinary domination and counting in §1, and both terms of Definition 1 on p. 11 have frozen clauses. The audit checks the positive index domain, punctured disks and the full nondegenerate hyperbola in both directions. The paper assigns different mathematical scopes to its other questions and book-graph theorems.",
+  "source_digest": "7b75e0e035edbaf71d8d92aaa3fb7a27d45b014475b7ba81ddb114afe52ab3ec",
+  "target_id": "proposition"
+}
