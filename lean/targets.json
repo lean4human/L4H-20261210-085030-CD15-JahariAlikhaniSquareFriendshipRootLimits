@@ -24,6 +24,30 @@
           "value": "猜想考察四边形个数增大时，复支配根的极限集合具有什么几何形状。定义 1 将持续出现的根计入该集合。"
         }
       },
+      "review": {
+        "boundary_cases": "One petal is a four-cycle. Index zero is excluded from both alternatives. A witness disk omits its center, persistence can include isolated roots, and positive scales give a nondegenerate conic.",
+        "correspondence": {
+          "conclusion": "One center, rotation and pair of scales must work at every complex point. Root-limit membership is equivalent to satisfying the transformed hyperbola equation.",
+          "correspondence": "Each clause has exact excerpts from the frozen README and Target.lean. The positive target carries over the authors’ assertion and keeps both alternatives in Definition 1.",
+          "definitions": "The square flowers of §2, pp. 2–3, have one hub and three private vertices per petal. The evaluator implements ordinary domination from §1. Root-limit membership and the Euclidean hyperbola are explicit.",
+          "hypotheses": "The petal count is a positive integer and geometric points and polynomial arguments are complex. The rotation has unit norm and the scale parameters are positive reals.",
+          "reviewer": "site-review-P72mOOna2cSqIUjGk7YWcJgMYAqrQBAMf6hdHQhiq2o",
+          "scope": "The review covers the square-flower conjecture and its ordinary domination and root-limit definitions. Triangle friendship questions and book-graph theorems have separate mathematical scopes.",
+          "source_statement": "The 2015 preprint’s Conjecture 2 in §2, p. 7 asserts that the limit of domination roots of the square flower family is a hyperbola. Definition 1 in §3.1, p. 11 defines a root limit."
+        },
+        "dependencies": "The target uses Mathlib for simple graphs, finite subsets, and complex arithmetic and distance. Source correspondence uses §§1–2 and Definition 1. Literature credit records the subsequent analytic refutation.",
+        "domains": "The target uses positive indices in a natural type, a finite hub-and-petal vertex type, complex polynomial arguments and witnesses, and real radii and hyperbola scales.",
+        "evidence": {
+          "audit_sha256": "f63fe32befc47aa51d7e682d212f0ee92cc25424f28fc7be57cb16297eb8fd0a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "54db4e2097e651e49617f352d05b3b0de66e66e6ec39570fe250758bb57ca6e5"
+        },
+        "nonvacuity": "The full vertex set dominates each legal graph and provides the top-degree term. Every dominating set has positive size because the hub exists, so the origin is a root for each legal index.",
+        "preparer": "site-publication-cde0c5cb6a8b5891e7dd8c7fa3c148183e851685",
+        "reviewer": "site-review-P72mOOna2cSqIUjGk7YWcJgMYAqrQBAMf6hdHQhiq2o",
+        "source_sha256": "7b75e0e035edbaf71d8d92aaa3fb7a27d45b014475b7ba81ddb114afe52ab3ec",
+        "target_digest": "795f5d5e2b9a15e59aa06d2d117379ca38f6cac742346b4ac1e0a3aabba6d748"
+      },
       "source": {
         "authors": [
           "Somayeh Jahari",
@@ -35,7 +59,7 @@
         "revision": "cde0c5cb6a8b5891e7dd8c7fa3c148183e851685",
         "sha256": "7b75e0e035edbaf71d8d92aaa3fb7a27d45b014475b7ba81ddb114afe52ab3ec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "795f5d5e2b9a15e59aa06d2d117379ca38f6cac742346b4ac1e0a3aabba6d748"
     }
   }
