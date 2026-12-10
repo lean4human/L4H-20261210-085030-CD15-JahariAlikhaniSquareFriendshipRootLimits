@@ -32,11 +32,11 @@
         "locator": "§2, Conjecture 2, printed and PDF p. 7. The square-flower family is defined in §2, pp. 2–3. Definition 1, §3.1, p. 11, gives the meaning of a limit of roots.",
         "path": "README.md",
         "prior_credit": "Jahari and Alikhani pose the conjecture and give the graph-polynomial recurrence in Theorem 4. The pinned TrureTuring note uses the Beraha–Kahane–Weiss theorem in Sokal’s analytic form and an isolation argument to give a written refutation. The recorded scratch Lean declarations verify the graph-polynomial identity.",
-        "revision": "cde0c5cb6a8b5891e7dd8c7fa3c148183e851685",
-        "sha256": "7b75e0e035edbaf71d8d92aaa3fb7a27d45b014475b7ba81ddb114afe52ab3ec"
+        "revision": "1ce42b4858d16fbb6f5c218e0d823f47d4581843",
+        "sha256": "3bedcd12ecfc54b812794d3766d54db6242c252f62d1da09828213297e5a6783"
       },
       "state": "preparing",
-      "target_digest": "795f5d5e2b9a15e59aa06d2d117379ca38f6cac742346b4ac1e0a3aabba6d748"
+      "target_digest": "7d4d2362caf997ff1f4b2066e0f6df086306d5762527ae9d3dbdc4fd488bec94"
     }
   }
 }
