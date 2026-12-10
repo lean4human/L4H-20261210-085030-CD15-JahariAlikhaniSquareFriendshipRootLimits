@@ -25,7 +25,8 @@ noncomputable def squareFriendshipDominationEval (n : ℕ) (z : ℂ) : ℂ := by
   classical
   let vertexSubsets := (Finset.univ : Finset (Option (Fin n × Fin 3))).powerset
   let dominatingSets := vertexSubsets.filter fun S =>
-    (squareFriendshipGraph n).IsDominating (S : Set (Option (Fin n × Fin 3)))
+    ∀ v : Option (Fin n × Fin 3), v ∉ S →
+      ∃ u ∈ S, (squareFriendshipGraph n).Adj v u
   exact ∑ S ∈ dominatingSets, z ^ S.card
 
 def squareFriendshipRootLimit (z : ℂ) : Prop :=
