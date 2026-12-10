@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-085030-CD15-JahariAlikhaniSquareFriendshipRootLimits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, form $F_{4,n}$ from $n$ copies of the four-cycle by identifying one vertex of each copy into a single common vertex. The other vertices are distinct. Let $D_n(z)=\\sum_{S}z^{|S|}$, where $S$ ranges over the dominating sets of $F_{4,n}$. Let $L\\subseteq\\mathbb{C}$ consist of the points $z$ that are roots of $D_n$ for all sufficiently large $n$ or accumulation points of the union $\\bigcup_{n\\ge 1}\\{w\\in\\mathbb{C}:D_n(w)=0\\}$.\n\nProve or disprove that $L$ is a hyperbola.",
+          "title": "Jahari–Alikhani Conjecture 2 on the limiting domination roots of square friendship graphs",
+          "value": "The conjecture asks for the geometry of the complex domination-root limits as the number of squares grows. Definition 1 makes persistent roots part of that geometry."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，取 $n$ 个四边形循环图，各选一个顶点并把它们合并为一个公共顶点，其余顶点彼此不同，所得图记为 $F_{4,n}$。记 $D_n(z)=\\sum_{S}z^{|S|}$，其中 $S$ 遍历 $F_{4,n}$ 的支配集。将对所有充分大的 $n$ 都是 $D_n$ 的根的点，以及根集的并 $\\bigcup_{n\\ge 1}\\{w\\in\\mathbb{C}:D_n(w)=0\\}$ 的聚点，一并记入集合 $L\\subseteq\\mathbb{C}$。\n\n证明或否证 $L$ 是一条双曲线。",
+          "title": "四边形友谊图的支配根极限（Jahari–Alikhani 猜想 2）",
+          "value": "猜想考察四边形个数增大时，复支配根的极限集合具有什么几何形状。定义 1 将持续出现的根计入该集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Somayeh Jahari",
+          "Saeid Alikhani"
+        ],
+        "locator": "§2, Conjecture 2, printed and PDF p. 7. The square-flower family is defined in §2, pp. 2–3. Definition 1, §3.1, p. 11, gives the meaning of a limit of roots.",
+        "path": "README.md",
+        "prior_credit": "Jahari and Alikhani pose the conjecture and give the graph-polynomial recurrence in Theorem 4. The pinned TrureTuring note uses the Beraha–Kahane–Weiss theorem in Sokal’s analytic form and an isolation argument to give a written refutation. The recorded scratch Lean declarations verify the graph-polynomial identity.",
+        "revision": "cde0c5cb6a8b5891e7dd8c7fa3c148183e851685",
+        "sha256": "7b75e0e035edbaf71d8d92aaa3fb7a27d45b014475b7ba81ddb114afe52ab3ec"
+      },
+      "state": "preparing",
+      "target_digest": "795f5d5e2b9a15e59aa06d2d117379ca38f6cac742346b4ac1e0a3aabba6d748"
+    }
+  }
 }
