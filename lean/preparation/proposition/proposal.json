@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, form $F_{4,n}$ from $n$ copies of the four-cycle by identifying one vertex of each copy into a single common vertex. The other vertices are distinct.",
+      "id": "graph",
+      "lean_fragment": "def squareFriendshipGraph (n : ℕ) : SimpleGraph (Option (Fin n × Fin 3)) where\n  Adj x y :=\n    match x, y with\n    | none, none => False\n    | none, some (_, a) | some (_, a), none => a ≠ 1\n    | some (i, a), some (j, b) =>\n      i = j ∧ (a.val + 1 = b.val ∨ b.val + 1 = a.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S$ dominates a graph if every vertex outside $S$ has a neighbor in $S$.",
+      "id": "domination",
+      "lean_fragment": "let dominatingSets := vertexSubsets.filter fun S =>\n    ∀ v : Option (Fin n × Fin 3), v ∉ S →\n      ∃ u ∈ S, (squareFriendshipGraph n).Adj v u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D_n(z)=\\sum_{S}z^{|S|}$, where $S$ ranges over the dominating sets of $F_{4,n}$.",
+      "id": "polynomial",
+      "lean_fragment": "let vertexSubsets := (Finset.univ : Finset (Option (Fin n × Fin 3))).powerset\n  let dominatingSets := vertexSubsets.filter fun S =>\n    ∀ v : Option (Fin n × Fin 3), v ∉ S →\n      ∃ u ∈ S, (squareFriendshipGraph n).Adj v u\n  exact ∑ S ∈ dominatingSets, z ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "points $z$ that are roots of $D_n$ for all sufficiently large $n$",
+      "id": "persistent",
+      "lean_fragment": "(∃ N : ℕ, ∀ n : ℕ, 1 ≤ n → N ≤ n → squareFriendshipDominationEval n z = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An accumulation point of a set has a point of that set distinct from itself in every open disk centered there.",
+      "id": "accumulation",
+      "lean_fragment": "(∀ ε : ℝ, 0 < ε → ∃ w : ℂ, w ≠ z ∧ dist w z < ε ∧\n    ∃ n : ℕ, 1 ≤ n ∧ squareFriendshipDominationEval n w = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A hyperbola is the full locus $(\\operatorname{Re}(w)/a)^2-(\\operatorname{Im}(w)/b)^2=1$, where $w=u(z-c)$ for some $c,u\\in\\mathbb{C}$ with $|u|=1$ and some real $a,b>0$.",
+      "id": "hyperbola",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (center rotation : ℂ) (a b : ℝ), ‖rotation‖ = 1 ∧ 0 < a ∧ 0 < b ∧\n    ∀ z : ℂ,\n      let w := rotation * (z - center)\n      squareFriendshipRootLimit z ↔ (w.re / a) ^ 2 - (w.im / b) ^ 2 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1ce42b4858d16fbb6f5c218e0d823f47d4581843",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the finite graph and its ordinary domination polynomial by direct enumeration, encodes both alternatives of the authors’ root-limit definition, and expresses the original affirmative conjecture as equality with a complete nondegenerate hyperbola.",
+      "credit": "Somayeh Jahari and Saeid Alikhani posed Conjecture 2 in arXiv:1501.05856v1 (2015), p. 7, with Definition 1 on p. 11. The pinned Trureturing archive records a written refutation using Beraha–Kahane–Weiss and isolation of zero. Its recorded scratch Lean results cover the graph-polynomial identity.",
+      "motivation": "Conjecture 2 asks for the geometry of complex domination-root limits as the number of squares sharing a hub grows. The authors’ Definition 1 makes persistent roots part of that geometry.",
+      "statement": "For each integer $n\\ge 1$, form $F_{4,n}$ from $n$ copies of the four-cycle by identifying one vertex of each copy into a single common vertex. The other vertices are distinct. Let $D_n(z)=\\sum_{S}z^{|S|}$, where $S$ ranges over the dominating sets of $F_{4,n}$. Let $L\\subseteq\\mathbb{C}$ consist of the points $z$ that are roots of $D_n$ for all sufficiently large $n$ or accumulation points of the union $\\bigcup_{n\\ge 1}\\{w\\in\\mathbb{C}:D_n(w)=0\\}$.\n\nProve or disprove that $L$ is a hyperbola.",
+      "title": "Jahari–Alikhani Conjecture 2 on the limiting domination roots of square friendship graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标直接构造有限图、按支配子集计数求值，忠实编码根极限的两个条件，并将猜想表述为整个极限集合恰好等于某条非退化双曲线。",
+      "credit": "Somayeh Jahari 与 Saeid Alikhani 在 2015 年的 arXiv:1501.05856v1 第 7 页提出猜想 2，第 11 页给出根极限定义。固定 Trureturing 档案登记了运用 Beraha–Kahane–Weiss 定理和零点孤立性的书面否证，原有 Lean 临时声明仅核验图多项式恒等式。",
+      "motivation": "猜想研究共用一个顶点的四元环数目增长时复支配根极限集合的几何形状，原文定义 1 将最终持续出现的根也计入极限集合。",
+      "statement": "对每个整数 $n\\ge 1$，取 $n$ 个四边形循环图，各选一个顶点并把它们合并为一个公共顶点，其余顶点彼此不同，所得图记为 $F_{4,n}$。记 $D_n(z)=\\sum_{S}z^{|S|}$，其中 $S$ 遍历 $F_{4,n}$ 的支配集。将对所有充分大的 $n$ 都是 $D_n$ 的根的点，以及根集的并 $\\bigcup_{n\\ge 1}\\{w\\in\\mathbb{C}:D_n(w)=0\\}$ 的聚点，一并记入集合 $L\\subseteq\\mathbb{C}$。\n\n证明或否证 $L$ 是一条双曲线。",
+      "title": "四边形友谊图的支配根极限（Jahari–Alikhani 猜想 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085030-CD15-JahariAlikhaniSquareFriendshipRootLimits",
+  "review_scope": {
+    "boundary_cases": "The family includes one square, omits index zero, keeps the persistent root at zero, enforces punctured disks and permits both branches of a nondegenerate hyperbola.",
+    "correspondence": {
+      "conclusion": "A single choice of center, rotation and semiaxes must give an equivalence of membership for every complex point. The target represents the affirmative original conjecture and permits a disproof by proving its negation.",
+      "correspondence": "The source text, decoded bilingual content and frozen Lean match graph incidence, counting, both distinct root-limit clauses, and equality with a full hyperbola. The repair only expands the dominating-set predicate.",
+      "definitions": "The hub plus n disjoint three-vertex paths with hub edges at their endpoints models the square flowers. Finset powerset and the explicit ordinary domination predicate reproduce the polynomial of §1. The metric disjunction reproduces Definition 1.",
+      "hypotheses": "Every indexed family member has n≥1. The limit set uses arbitrary complex points, positive real disk radii and distinct witnesses. The hyperbola parameters have unit rotation and strictly positive real semiaxes.",
+      "reviewer": "site-review-cBeuRf7BogWLrHaLZLTk6L4ripoaAmAhzdAy3A_eX7I",
+      "scope": "The original question is Conjecture 2 for square flowers. The archived written refutation addresses this exact Definition 1 locus. Conjecture 1 and Questions 1–2 are separate conditions or problems, and the common-edge book result has a different graph.",
+      "source_statement": "Original arXiv:1501.05856v1 §2 Conjecture 2, p. 7, states “The limit of domination roots of F4,n is hyperbola.” Definition 1, p. 11, explicitly includes persistent roots and accumulation points."
+    },
+    "dependencies": "The target imports Mathlib only. The definitions and the conjecture do not assume the recurrence, a zero-limit theorem or an upstream solution. Elaboration of the target is reserved for the server and repository CI.",
+    "domains": "Natural positive petal counts, finite labelled simple graphs, complex roots and transformations, and real positive radii and semiaxes agree with the original mathematical objects.",
+    "nonvacuity": "Every positive index gives a finite graph with the hub and a full dominating subset. Each index tail is nonempty, positive radii exist, and admissible hyperbola parameters exist.",
+    "preparer": "site-publication-1ce42b4858d16fbb6f5c218e0d823f47d4581843",
+    "reviewer": "site-review-cBeuRf7BogWLrHaLZLTk6L4ripoaAmAhzdAy3A_eX7I",
+    "source_sha256": "3bedcd12ecfc54b812794d3766d54db6242c252f62d1da09828213297e5a6783",
+    "target_digest": "7d4d2362caf997ff1f4b2066e0f6df086306d5762527ae9d3dbdc4fd488bec94"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Somayeh Jahari",
+      "Saeid Alikhani"
+    ],
+    "locator": "§2, Conjecture 2, printed and PDF p. 7. The square-flower family is defined in §2, pp. 2–3. Definition 1, §3.1, p. 11, gives the meaning of a limit of roots.",
+    "path": "README.md",
+    "prior_credit": "Jahari and Alikhani pose the conjecture and give the graph-polynomial recurrence in Theorem 4. The pinned TrureTuring note uses the Beraha–Kahane–Weiss theorem in Sokal’s analytic form and an isolation argument to give a written refutation. The recorded scratch Lean declarations verify the graph-polynomial identity.",
+    "revision": "1ce42b4858d16fbb6f5c218e0d823f47d4581843",
+    "sha256": "3bedcd12ecfc54b812794d3766d54db6242c252f62d1da09828213297e5a6783"
+  },
+  "source_digest": "3bedcd12ecfc54b812794d3766d54db6242c252f62d1da09828213297e5a6783",
+  "sources": {
+    "README.md": {
+      "sha256": "3bedcd12ecfc54b812794d3766d54db6242c252f62d1da09828213297e5a6783"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Each petal runs from the hub through positions 0, 1, 2 and back to the hub. -/\ndef squareFriendshipGraph (n : ℕ) : SimpleGraph (Option (Fin n × Fin 3)) where\n  Adj x y :=\n    match x, y with\n    | none, none => False\n    | none, some (_, a) | some (_, a), none => a ≠ 1\n    | some (i, a), some (j, b) =>\n      i = j ∧ (a.val + 1 = b.val ∨ b.val + 1 = a.val)\n  symm.symm := by\n    rintro (_ | ⟨i, a⟩) (_ | ⟨j, b⟩) h\n    · exact h\n    · exact h\n    · exact h\n    · exact ⟨h.1.symm, h.2.elim Or.inr Or.inl⟩\n  loopless.irrefl := by\n    rintro (_ | ⟨i, a⟩) h\n    · exact h\n    · rcases h.2 with h | h <;> omega\n\nnoncomputable def squareFriendshipDominationEval (n : ℕ) (z : ℂ) : ℂ := by\n  classical\n  let vertexSubsets := (Finset.univ : Finset (Option (Fin n × Fin 3))).powerset\n  let dominatingSets := vertexSubsets.filter fun S =>\n    ∀ v : Option (Fin n × Fin 3), v ∉ S →\n      ∃ u ∈ S, (squareFriendshipGraph n).Adj v u\n  exact ∑ S ∈ dominatingSets, z ^ S.card\n\ndef squareFriendshipRootLimit (z : ℂ) : Prop :=\n  (∃ N : ℕ, ∀ n : ℕ, 1 ≤ n → N ≤ n → squareFriendshipDominationEval n z = 0) ∨\n  (∀ ε : ℝ, 0 < ε → ∃ w : ℂ, w ≠ z ∧ dist w z < ε ∧\n    ∃ n : ℕ, 1 ≤ n ∧ squareFriendshipDominationEval n w = 0)\n\n/-- Jahari and Alikhani, arXiv:1501.05856v1, Conjecture 2 and Definition 1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (center rotation : ℂ) (a b : ℝ), ‖rotation‖ = 1 ∧ 0 < a ∧ 0 < b ∧\n    ∀ z : ℂ,\n      let w := rotation * (z - center)\n      squareFriendshipRootLimit z ↔ (w.re / a) ^ 2 - (w.im / b) ^ 2 = 1\n",
+    "state": "preparing",
+    "target_digest": "7d4d2362caf997ff1f4b2066e0f6df086306d5762527ae9d3dbdc4fd488bec94"
+  },
+  "target_id": "proposition"
+}
