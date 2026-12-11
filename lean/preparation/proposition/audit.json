@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n=1 the graph has four vertices and the cycle edges of C4. The n=0 helper value is outside both root clauses.",
+      "clause": "graph",
+      "conclusion": "The adjacency relation produces precisely n four-cycles meeting at the common vertex as described in §2, pp. 2–3 and Figure 2.",
+      "definitions": "The unique none vertex is the common hub. Each pair (i,a) gives one of three other vertices of square i. Hub edges reach positions 0 and 2 and internal edges are 0–1 and 1–2.",
+      "dependencies": "The graph uses Mathlib Option, Fin and SimpleGraph. Symmetry follows from the two consecutive-position alternatives and irreflexivity from the impossible self-successor equation.",
+      "hypotheses": "Each petal is a four-cycle with three distinct private vertices. Equality of petal indices is required for every internal adjacency, so no extra inter-petal edge is introduced.",
+      "nonvacuity": "For every n≥1 the explicitly constructed finite carrier has 3n+1 vertices and each labelled petal exists.",
+      "quantifiers": "The graph definition accepts natural n and each square has an index in Fin n. Both root clauses restrict the represented family to indices n at least one.",
+      "scope_and_credit": "The graph is the square flower F4,n of Jahari and Alikhani. Triangle friendship graphs Fn and common-edge book graphs Bn have different incidence relations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set is accepted because there is no outside vertex. The empty subset is excluded because the hub is a vertex and cannot have a neighbor in the empty set.",
+      "clause": "domination",
+      "conclusion": "The filter retains exactly the dominating subsets, agreeing with the source equivalence N[S]=V and its outside-vertex formulation.",
+      "definitions": "The filter explicitly enforces the ordinary closed-neighborhood domination condition of §1, p. 1. Vertices in S need no separate neighbor witness.",
+      "dependencies": "The replacement expands the previously unresolved IsDominating identifier into the paper’s explicit predicate. Classical finite filtering supplies decidability.",
+      "hypotheses": "The vertex domain is exactly Option (Fin n × Fin 3). Both the membership test and adjacency use that same finite graph carrier.",
+      "nonvacuity": "There is at least one dominating subset for each allowed n, namely the entire finite vertex set, so the set being counted is meaningful.",
+      "quantifiers": "For each finite vertex subset S, every vertex v outside S must admit some vertex u in S adjacent to v.",
+      "scope_and_credit": "The expanded condition comes from Jahari and Alikhani’s §1 definition. The implementation change is confined to this filter and introduces no additional hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-square graph is included. The empty subset contributes no term because it fails domination of the hub, so evaluation at zero is covered by the formula.",
+      "clause": "polynomial",
+      "conclusion": "Grouping the summands by cardinality gives the source coefficient d(G,i), hence equality of the evaluations D(F4,n,z) specified in §1, pp. 1–2.",
+      "definitions": "The powerset enumerates subsets, the filter identifies domination, and the exponent S.card is the subset cardinality. This is the evaluation of the paper’s ordinary domination polynomial.",
+      "dependencies": "The sum uses Finset.powerset, filter, cardinality and complex powers with natural exponents. The source recurrence in Theorem 4 is background and need not be assumed here.",
+      "hypotheses": "No edge weights, total-domination condition, extra multiplicities or restriction to minimum dominating sets is assumed. Every admissible cardinality contributes.",
+      "nonvacuity": "The full vertex subset contributes the top-degree monomial, with exponent 3n+1, so these are genuine nonzero polynomials.",
+      "quantifiers": "For each chosen n and complex evaluation point z the finite sum ranges over every subset of the finite vertex carrier exactly once after filtering.",
+      "scope_and_credit": "The two recorded FriendRoots declarations concern this graph enumeration and evaluation. They do not by themselves establish the limiting-root conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value N=0 is harmless because the condition also imposes n≥1. The tail is always nonempty and unbounded, and z=0 is intentionally retained.",
+      "clause": "persistent",
+      "conclusion": "This branch of squareFriendshipRootLimit includes all eventually persistent roots whether or not they are accumulation points of distinct root locations.",
+      "definitions": "The root test is equality to zero at a fixed complex point for each sufficiently large positive index, exactly the first alternative in Definition 1.",
+      "dependencies": "This clause depends on the finite polynomial evaluation already defined and ordinary natural order. No analytic theorem or root multiplicity condition is used.",
+      "hypotheses": "Only positivity of the graph index and the threshold inequality precede the root test. The point z is arbitrary, including zero.",
+      "nonvacuity": "For every N there are positive n≥N. Thus the universal tail cannot be satisfied merely by choosing an impossible threshold.",
+      "quantifiers": "For each complex point z, there must exist a natural threshold N such that every integer n at least one and at least N has D_n(z)=0.",
+      "scope_and_credit": "The first arm of Jahari and Alikhani’s Definition 1 is essential to the original conjecture and to the archived written refutation involving persistent zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated root location cannot satisfy this branch simply by taking w=z. Repeated roots and repeated root locations across indices supply no extra points of the union.",
+      "clause": "accumulation",
+      "conclusion": "This branch defines precisely the accumulation points of the union in Definition 1, p. 11. Its disjunction with the persistent branch gives the full source limit set.",
+      "definitions": "The real metric ball dist w z < ε is the open disk in the complex plane. The inequality w ≠ z expresses accumulation of distinct locations in the union of all root sets.",
+      "dependencies": "Mathlib complex distance is the usual Euclidean metric. The root predicate is the same evaluation previously defined, with no added assumptions about BKW.",
+      "hypotheses": "The positive-radius condition and a positive family index are the only restrictions on the witness. There is no added boundedness or convergence-rate hypothesis.",
+      "nonvacuity": "Positive real radii exist, and the index witness refers to an actual polynomial root. The universally quantified punctured-disk condition remains substantive.",
+      "quantifiers": "For every positive real radius ε there exists a complex w unequal to z and an index n≥1 at which w is a root. The index may depend on the radius and witness.",
+      "scope_and_credit": "This definition is explicitly given by the original authors. The target retains both source alternatives instead of restricting to nonzero roots or the tie curve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both hyperbola branches are included by the equation and all points including zero are tested for membership. No special point is deleted and no fixed center or axes are prescribed.",
+      "clause": "hyperbola",
+      "conclusion": "The equivalence for all z asserts equality of the root-limit set and one full nondegenerate hyperbola, the affirmative proposition of Conjecture 2 on p. 7. Disproof would establish its negation.",
+      "definitions": "The transformation w=rotation*(z-center) is a translated and rotated orthonormal coordinate system. The difference of normalized squared coordinates equals one for the complete hyperbola.",
+      "dependencies": "Complex norm, multiplication, real and imaginary parts and real division are standard Mathlib operations. Nonzero positive axes make the normalized equation well-defined in the intended sense.",
+      "hypotheses": "Unit norm of rotation ensures a nonzero isometry, and positivity of both axes excludes zero denominators and degenerate conics. No restriction to a subset of the complex plane is present.",
+      "nonvacuity": "For any admissible parameters the hyperbola contains points corresponding to w=a and w=-a. The witness domain also admits, for example, unit rotation and positive unit axes.",
+      "quantifiers": "There exist one complex center, one complex unit rotation and two positive real semiaxes chosen uniformly before the universal quantifier over all complex z.",
+      "scope_and_credit": "The source claim belongs to Somayeh Jahari and Saeid Alikhani. The archived Trureturing note supplies a written negative answer under Definition 1, with formal verification recorded only for the polynomial identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c7c56ff08abc23dae2306921515b2c028314d9f7f781b37c1a46d275d982ece",
+  "repository": "lean4human/L4H-20261210-085030-CD15-JahariAlikhaniSquareFriendshipRootLimits",
+  "reviewer_operation": "site-review-cBeuRf7BogWLrHaLZLTk6L4ripoaAmAhzdAy3A_eX7I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete original Conjecture 2 in arXiv:1501.05856v1 p. 7 is accounted for together with its square-flower definition on pp. 2–3, ordinary domination and polynomial on pp. 1–2, and both root-limit alternatives in Definition 1 on p. 11. The freeze includes all positive indices, each dominating subset, persistent roots, accumulation of distinct locations and equality on the entire complex plane with an arbitrary nondegenerate hyperbola. No source hypothesis or conclusion from the registered conjecture is omitted. Other explicitly stated questions on p. 6 have their own scope. The saved original-conjecture attribution and fixed written-proof reference distinguish the original authors from the later negative answer.",
+  "source_digest": "3bedcd12ecfc54b812794d3766d54db6242c252f62d1da09828213297e5a6783",
+  "target_id": "proposition"
+}
